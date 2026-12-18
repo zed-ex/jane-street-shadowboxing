@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Shadowboxing extraction</title>
+<style>
+svg{width:100%;max-width:540px;display:block;margin:auto;font-family:var(--font-mono,monospace);fill:var(--foreground,currentColor)}.edge{font-weight:700;font-size:23px;fill:var(--primary,currentColor)}.key{font:14px var(--font-sans,sans-serif)}
+</style>
+<svg viewBox="0 0 484 511" role="img" aria-label="Yellow after masking. The rows spell GOOD-BYE, a space and L. The columns spell EADERBOARD and an exclamation point." xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const svg=document.querySelector('svg');
+function draw(tag,attrs,text=''){let el=document.createElementNS(svg.namespaceURI,tag);for(let k in attrs)el.setAttribute(k,attrs[k]);el.textContent=text;svg.appendChild(el)}
+const colors=['#319967','#4685de','#da649a','#e28b27'];
+const cells=['.##.#.#####','..#.#.#..#.','.###..##.#.','##.#####...','.######...#','####.......','#....#.#...','.#...#.#...','.#...#####.','.#...#...##','#.##.#.#...'];
+const marks=['H  H V     ',' H   H H   ','    HH  H  ','  x     VV ','         - ','    x*VV   ','  H   V HH ','          V','  ,        ','           ',' V  H V   .'];
+const label=(x,y,str,cls)=>draw('text',{x,y,'text-anchor':'middle','class':cls},str);
+for(let i=0;i<4;i++){
+  draw('rect',{x:10+i*120,y:7,width:13,height:13,rx:2,fill:colors[i]});
+  label(60+i*120,19,['Green','Blue','Pink','Orange'][i],'key')
+}
+for(let r=0;r<11;r++){
+  for(let c=0;c<11;c++){
+    const x=c*40+4,y=r*40+31,m=marks[r][c],q=r<6&&c<5?0:r<5?1:r>=6&&c<6?2:3;
+    draw('rect',{x,y,width:40,height:40,fill:cells[r][c]=='#'?colors[q]:'none','fill-opacity':0.6,stroke:'currentColor','stroke-opacity':.22});
+    const size={H:[26,3],V:[3,26],x:[26,26],'*':[5,5],'-':[10,2],'.':[4,4]}[m];
+    if(size)draw('rect',{x:x+20-size[0]/2,y:y+(m=='.'?31:20)-size[1]/2,width:size[0],height:size[1],rx:m=='*'?3:0});
+    if(m==',')draw('path',{d:`M${x+18} ${y+28}h4v5l-4 4-1-1 2-4h-1z`});
+  }
+  label(464,59+40*r,'GOOD-BYE, L'[r],'edge');label(24+40*r,500,'EADERBOARD!'[r],'edge');
+}
+draw('path',{d:'M4 31H444V471H4Z M204 31V271 M4 271H244 M244 471V231 M204 231H444',stroke:'currentColor','stroke-width':2.8,fill:'none'});
+</script>
+</html>
